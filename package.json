@@ -7,6 +7,7 @@
     "apps/*"
   ],
   "scripts": {
-    "docs:devices": "node scripts/generate-devices-doc.mjs"
+    "docs:devices": "node scripts/generate-devices-doc.mjs",
+    "firmware:registers": "node scripts/gen-firmware-registers.mjs"
   }
 }

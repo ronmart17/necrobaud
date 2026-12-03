@@ -23,6 +23,26 @@ No hardware is needed:
 - **Resurrection**: exports the map as JSON, CSV and ESPHome `modbus_controller` YAML.
 - **Crypt**: virtual devices run in the browser, so anyone can try it. The devices are listed in [docs/devices.md](docs/devices.md).
 
+## Real hardware
+
+The repository includes demo firmware for an ESP32 in [firmware/esp32-possessed](firmware/esp32-possessed/README.md). It turns the board into a Modbus RTU slave that answers with the same register maps as two of the virtual devices. It is a demo stand-in, not a real inverter or meter.
+
+| Profile | Emulates | Baud | Framing | Slave address |
+| --- | --- | --- | --- | --- |
+| `possessed` | Possessed inverter | 9600 | 8E1 | 17 |
+| `haunted` | Haunted meter | 19200 | 8N1 | 1 |
+
+The slave supports read functions 03 and 04 only and answers every write function with an exception. Build, flash and test steps are in the [firmware README](firmware/esp32-possessed/README.md).
+
+To use it with Necrobaud:
+
+1. Flash one profile to the ESP32 and leave it connected over USB, or connect your own RS-485 device through an RS-485 adapter.
+2. Open the app in desktop Chrome or Edge. Web Serial is not available in other browsers.
+3. Switch the mode to **Hardware** and choose the serial port in the browser prompt.
+4. Press **Summon**.
+
+**Status:** both firmware environments (`possessed` and `haunted`) build with PlatformIO. The native unit tests are written but have not been run on the development machine, because it has no host C++ compiler. The firmware has not been flashed to a board and has not been verified end to end against the web app.
+
 ## How it works
 
 ```mermaid
@@ -52,7 +72,7 @@ The test uses fast-check to generate a random virtual device, random seed and, h
 | Kiro feature | What it does here | Where |
 | --- | --- | --- |
 | Steering | Product rules (read-only, hypotheses never shown as facts, no backend), tech stack and repository layout, loaded into every session | `.kiro/steering/product.md`, `.kiro/steering/tech.md`, `.kiro/steering/structure.md` |
-| Specs | Three specs written up front, before any code, each with requirements, design and tasks. Kiro then implemented them task by task | `.kiro/specs/modbus-codec`, `.kiro/specs/summoning`, `.kiro/specs/talking-board` |
+| Specs | Four specs written up front, before any code, each with requirements, design and tasks. Kiro then implemented them task by task | `.kiro/specs/modbus-codec`, `.kiro/specs/summoning`, `.kiro/specs/talking-board`, `.kiro/specs/esp32-possessed` |
 | Property-based tests | Correctness properties from the designs, written with fast-check: 10 `*.property.test.ts` files and 29 `fc.assert` calls in 18 test files | `packages/codec/src/{crc,framing,response}.property.test.ts`, `apps/web/src/{board/queue,export/esphome,registers/counter,registers/hypotheses,registers/sweep,summoning/readOnly,transport/virtual}.property.test.ts` |
 | Hook: Codec guardian | When a file in `packages/codec/src` is edited, runs the codec typecheck and tests and reports failures | `.kiro/hooks/codec-guardian.kiro.hook` |
 | Hooks: New ghost | When a virtual device descriptor is created or changed, regenerates `docs/devices.md` with `scripts/generate-devices-doc.mjs`, checks the device is registered and runs the scanner and crypt tests | `.kiro/hooks/new-ghost.kiro.hook`, `.kiro/hooks/new-ghost-created.kiro.hook` |
@@ -81,7 +101,7 @@ Web Serial needs a secure context. `localhost` works for development.
 - Web Serial works only in desktop Chrome and Edge. Other browsers get Crypt mode only.
 - Only Modbus RTU is supported, and only read functions 01 to 04.
 - Type and scale hypotheses are guesses from deterministic rules. Check them against the real device.
-- The ESP32 firmware that emulates a legacy inverter for the demo (`firmware/`) is planned and not in the repository yet.
+- The ESP32 firmware (`firmware/esp32-possessed`) has not been flashed to a board or verified end to end with Necrobaud. See [Real hardware](#real-hardware).
 - The read-only MCP server (`mcp/`) is planned and not in the repository yet.
 
 ## License

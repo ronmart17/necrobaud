@@ -1,0 +1,227 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Write `scripts/gen-firmware-registers.mjs` that reads the Possessed inverter and Haunted meter descriptors and writes `firmware/esp32-possessed/include/registers_possessed.h` and `registers_haunted.h`": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324565178
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324578871
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324662923
+      }
+    ],
+    "1.2 Add `\"firmware:registers\"` to the root package.json scripts and run it once": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324566054
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324663927
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324704011
+      }
+    ],
+    "2.1 Create `platformio.ini` with environments `possessed`, `haunted` and `native`, quiet-boot build flags and the LED pin flag": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324567227
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324705747
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324806004
+      }
+    ],
+    "2.2 Create `include/profile.h`": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324567864
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324805258
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324847680
+      }
+    ],
+    "3.1 Implement `crc16` and the `Slave` class in `lib/slave`": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324568799
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324846900
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325138269
+      }
+    ],
+    "3.2 Write native Unity tests for every case in Requirement 6.2 and the CRC example in 6.3": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324569568
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325139423
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325568922
+      }
+    ],
+    "3.3 Run `pio test -e native` until green": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324570295
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325570342
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325719500
+      }
+    ],
+    "4.1 Write `src/main.cpp`: serial setup, byte feeding, responses, LED blink, 500 ms drift": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324571092
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325725248
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325864995
+      }
+    ],
+    "4.2 Build both environments with `pio run -e possessed` and `pio run -e haunted`": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324571841
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325866041
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326130235
+      }
+    ],
+    "5.1 Write `firmware/esp32-possessed/README.md` with build, flash and test steps, the quiet-boot note and the demo stand-in note": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324572503
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326128816
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326185716
+      }
+    ],
+    "5.2 Update the root README: remove \"firmware is planned\", add a \"Real hardware\" section": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324573395
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326184728
+      },
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326214500
+      }
+    ],
+    "1. Register header generator": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324704682
+      }
+    ],
+    "2. PlatformIO project": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796324848245
+      }
+    ],
+    "3. Slave logic in plain C++": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796325721667
+      }
+    ],
+    "4. Arduino glue": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326130795
+      }
+    ],
+    "5. Documentation": [
+      {
+        "executionId": "4532e1b6-e23e-43c3-b05d-9e38eb16d7f9",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796326215221
+      }
+    ]
+  }
+}

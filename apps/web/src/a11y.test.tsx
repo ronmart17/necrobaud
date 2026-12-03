@@ -1,5 +1,7 @@
 import { FOCUS_CSS as css } from './focusStyles';
-import { SERIF, THEME_CSS } from './theme';
+import { CHANGED_BG } from './theme';
+import { DISPLAY, FOOTER_TEXT, NARROW_QUERY, SERIF, TAGLINE, THEME_CSS, TOUCH_TARGET } from './theme';
+import { Logo } from './Logo';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Board } from './board/Board';
@@ -85,7 +87,7 @@ describe('focus styles (Requirement 6.2)', () => {
 describe('planchette results as text (Requirement 6.1)', () => {
   it('announces the discovery in a live text region', () => {
     const html = renderToStaticMarkup(
-      <Board state={{ phase: 'found', found, glyphQueue: ['9', '6', 'YES'] }} />,
+      <Board state={{ phase: 'found', found, glyphQueue: ['9', '6', 'YES'] }} reducedMotion />,
     );
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain('9600');
@@ -94,7 +96,7 @@ describe('planchette results as text (Requirement 6.1)', () => {
 
   it('announces a failure as text', () => {
     const html = renderToStaticMarkup(
-      <Board state={{ phase: 'failed', found: undefined, glyphQueue: ['GOODBYE'] }} />,
+      <Board state={{ phase: 'failed', found: undefined, glyphQueue: ['GOODBYE'] }} reducedMotion />,
     );
     expect(html).toMatch(/<figcaption[^>]*>[^<]+</);
   });
@@ -138,5 +140,74 @@ describe('theme (task 9.4)', () => {
     expect(THEME_CSS).toMatch(/prefers-reduced-motion: reduce\)\s*{[^}]*transition: none !important/);
     const outside = THEME_CSS.split('@media (prefers-reduced-motion: no-preference)')[0] ?? '';
     expect(outside).not.toContain('transition:');
+  });
+});
+describe('cards and register table (task 10.4)', () => {
+  const noop = (): void => undefined;
+  const sections = [
+    renderToStaticMarkup(<RegisterTable rows={[row]} onEdit={noop} />),
+    renderToStaticMarkup(<ExportPanel />),
+    renderToStaticMarkup(<SeanceLog log={[]} />),
+  ];
+
+  it('puts the Registers, Resurrection and transcript sections in cards with an h2', () => {
+    for (const html of sections) {
+      expect(html).toMatch(/<section class="nb-card" aria-labelledby="[\w-]+"><h2 id="[\w-]+">/);
+    }
+  });
+
+  it('styles cards dark, bordered, rounded and shadowed, with parchment headings', () => {
+    expect(THEME_CSS).toMatch(/\.nb-card\s*{[^}]*background: rgba\(20, 15, 28/);
+    expect(THEME_CSS).toMatch(/\.nb-card\s*{[^}]*border: 1px solid/);
+    expect(THEME_CSS).toMatch(/\.nb-card\s*{[^}]*border-radius: 12px/);
+    expect(THEME_CSS).toMatch(/\.nb-card\s*{[^}]*box-shadow/);
+    expect(THEME_CSS).toMatch(/\.nb-card > h2\s*{[^}]*color: #d9c7a1/);
+  });
+
+  it('zebra-stripes rows, sticks the header and scrolls inside its own container', () => {
+    expect(THEME_CSS).toContain('.nb-table tbody tr:nth-child(odd)');
+    expect(THEME_CSS).toContain('.nb-table tbody tr:nth-child(even)');
+    expect(THEME_CSS).toMatch(/\.nb-table th\s*{[^}]*position: sticky/);
+    expect(THEME_CSS).toMatch(/\.nb-table-scroll\s*{[^}]*overflow: auto/);
+    expect(THEME_CSS).toMatch(/\.nb-table\s*{[^}]*min-width: 640px/);
+    expect(THEME_CSS).toMatch(/\.nb-table \.nb-value\s*{[^}]*font-family/);
+  });
+
+  it('highlights changed rows statically, and fades only when motion is allowed', () => {
+    expect(THEME_CSS).toContain(`.nb-table tbody tr[data-changed='true'] { background: ${CHANGED_BG}; }`);
+    const [before = '', after = ''] = THEME_CSS.split('@media (prefers-reduced-motion: no-preference)');
+    expect(before).not.toContain('nb-changed-fade');
+    expect(after).toMatch(/tr\[data-changed='true'\]\s*{\s*animation: nb-changed-fade/);
+    expect(THEME_CSS).toMatch(/@keyframes nb-changed-fade/);
+  });
+});
+
+describe('look and feel (task 10.3)', () => {
+  it('uses self-hosted display and body fonts with fallbacks', () => {
+    expect(SERIF).toMatch(/^"EB Garamond", /);
+    expect(DISPLAY).toMatch(/^Cinzel, /);
+    expect(SERIF).toContain('serif');
+    expect(THEME_CSS).toContain('font-feature-settings: "lnum" 1');
+    expect(THEME_CSS).not.toMatch(/https?:/);
+  });
+  it('has touch-sized controls at narrow widths', () => {
+    expect(NARROW_QUERY).toContain('max-width: 600px');
+    const block = THEME_CSS.split(`@media ${NARROW_QUERY} {`)[1] ?? '';
+    expect(block).toContain(`min-height: ${TOUCH_TARGET}px`);
+    expect(TOUCH_TARGET).toBeGreaterThanOrEqual(44);
+  });
+  it('drifts fog and flickers only when motion is allowed', () => {
+    const [before = '', after = ''] = THEME_CSS.split('@media (prefers-reduced-motion: no-preference)');
+    expect(before).not.toContain('animation:');
+    expect(after).toContain('nb-flicker');
+    expect(after).toContain('nb-fog-a');
+    expect(THEME_CSS).toMatch(/body::before, body::after\s*{[^}]*pointer-events: none/);
+    expect(THEME_CSS.toLowerCase()).not.toContain('ouija');
+  });
+  it('renders the wordmark, tagline and footer text', () => {
+    const logo = renderToStaticMarkup(<Logo />);
+    expect(logo).toContain('Necrobaud');
+    expect(logo).toContain(TAGLINE);
+    expect(FOOTER_TEXT).toBe('Built with Kiro for Kiroween 2026');
   });
 });

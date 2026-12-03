@@ -74,6 +74,14 @@ describe('RegisterTable', () => {
     expect(html).toContain('changed from 2299');
   });
 
+  it('uses table and scroll classes, with monospace value cells and no inline row background', () => {
+    const html = renderToStaticMarkup(<RegisterTable rows={[voltage, plain]} />);
+    expect(html).toContain('<table class="nb-table">');
+    expect(html).toContain('class="nb-table-scroll"');
+    expect(html).toContain('class="nb-value"');
+    expect(html).not.toMatch(/<tr[^>]*style=/);
+  });
+
   it('says so when empty', () => {
     expect(renderToStaticMarkup(<RegisterTable rows={[]} />)).toContain('No registers read yet.');
   });

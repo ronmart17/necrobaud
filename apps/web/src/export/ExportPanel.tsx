@@ -1,4 +1,3 @@
-import { PALETTE } from '../board/Board';
 import type { ExportInput } from './model';
 import { exportFiles } from './files';
 import type { ExportFile } from './files';
@@ -22,7 +21,7 @@ export function ExportPanel({ input }: ExportPanelProps) {
   const files = input === undefined ? undefined : exportFiles(input);
   const labels = ['Export JSON', 'Export CSV', 'Export ESPHome YAML'];
   return (
-    <section aria-labelledby="export-heading" style={{ color: PALETTE.parchment, margin: '16px 0' }}>
+    <section className="nb-card" aria-labelledby="export-heading">
       <h2 id="export-heading">Resurrection</h2>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {labels.map((label) => {

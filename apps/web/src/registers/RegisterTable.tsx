@@ -4,7 +4,7 @@ import type { RegisterRow } from '../board/state';
 import { editErrorText, MAX_TEXT_LENGTH, parseEdit } from './edit';
 import type { RegisterEdit } from './edit';
 import { rowKey, toRowViews } from './tableModel';
-import { MONO as MONO_FONT } from '../theme';
+import { CHANGED_BG, MONO as MONO_FONT } from '../theme';
 
 export interface RegisterTableProps {
   rows: readonly RegisterRow[];
@@ -87,13 +87,12 @@ export function RowEditor({ row, label, onEdit }: RowEditorProps) {
 
 const CELL: React.CSSProperties = { padding: '4px 10px', textAlign: 'left' };
 const MONO: React.CSSProperties = { ...CELL, fontFamily: MONO_FONT };
-/** Candle-tinted background with parchment text keeps AA contrast on the dark theme. */
-export const CHANGED_BG = '#3a2a10';
+export { CHANGED_BG };
 
 export function RegisterTable({ rows, onEdit }: RegisterTableProps) {
   const views = toRowViews(rows);
   return (
-    <section aria-labelledby="registers-heading" style={{ color: PALETTE.parchment, margin: '16px 0' }}>
+    <section className="nb-card" aria-labelledby="registers-heading">
       <h2 id="registers-heading">Registers</h2>
       <p style={{ margin: '0 0 8px' }}>
         Types and scales are hypotheses, not facts. Changed values are marked with ▲.
@@ -105,9 +104,9 @@ export function RegisterTable({ rows, onEdit }: RegisterTableProps) {
           role="region"
           aria-labelledby="registers-heading"
           tabIndex={0}
-          style={{ overflowX: 'auto' }}
+          className="nb-table-scroll"
         >
-          <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+          <table className="nb-table">
             <caption style={{ position: 'absolute', left: -9999 }}>Live register table</caption>
             <thead>
               <tr>
@@ -125,14 +124,10 @@ export function RegisterTable({ rows, onEdit }: RegisterTableProps) {
                 <tr
                   key={v.key}
                   data-changed={v.changed ? 'true' : 'false'}
-                  style={{
-                    background: v.changed ? CHANGED_BG : 'transparent',
-                    borderBottom: `1px solid ${PALETTE.parchment}33`,
-                  }}
                 >
                   <td style={CELL}>{v.type}</td>
-                  <td style={MONO}>{v.address}</td>
-                  <td style={{ ...MONO, color: v.changed ? PALETTE.candle : PALETTE.parchment }}>
+                  <td className="nb-value" style={MONO}>{v.address}</td>
+                  <td className="nb-value" style={{ ...MONO, color: v.changed ? PALETTE.candle : PALETTE.parchment }}>
                     {v.changed && <span aria-hidden="true">▲ </span>}
                     {v.rawText}
                     {v.changed && (
@@ -140,7 +135,7 @@ export function RegisterTable({ rows, onEdit }: RegisterTableProps) {
                     )}
                   </td>
                   <td style={CELL}>{v.hypothesisText}</td>
-                  <td style={MONO}>{v.scaledText}</td>
+                  <td className="nb-value" style={MONO}>{v.scaledText}</td>
                   <td style={CELL}>{v.confidenceText}</td>
                   {onEdit !== undefined && rows[i] !== undefined && (
                     <td style={CELL}>

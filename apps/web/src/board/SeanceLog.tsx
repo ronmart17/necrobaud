@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PALETTE } from './Board';
 import { NO_BYTES_TEXT, hexLines } from './logHex';
 import type { LogEntry } from './state';
 import { MONO } from '../theme';
@@ -14,7 +13,7 @@ export interface SeanceLogProps {
 export function SeanceLog({ log, initialHex = false }: SeanceLogProps) {
   const [hex, setHex] = useState(initialHex);
   return (
-    <section aria-labelledby="seance-heading" style={{ color: PALETTE.parchment, margin: '16px 0' }}>
+    <section className="nb-card" aria-labelledby="seance-heading">
       <h2 id="seance-heading">Séance transcript</h2>
       <button type="button" aria-pressed={hex} onClick={() => setHex((h) => !h)}>
         {hex ? 'Hide hex bytes' : 'Show hex bytes'}

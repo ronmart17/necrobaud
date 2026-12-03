@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/eb-garamond": "^5.3.0",
     "@necrobaud/codec": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

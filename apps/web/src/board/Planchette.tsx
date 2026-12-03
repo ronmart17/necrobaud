@@ -35,7 +35,7 @@ export function usePrefersReducedMotion(): boolean {
 }
 
 /** Walks the queue one glyph per GLYPH_MS. Restarts when the queue content changes. */
-function usePlanchetteStep(queue: readonly string[], loop: boolean, reduced: boolean): number {
+export function usePlanchetteStep(queue: readonly string[], loop: boolean, reduced: boolean): number {
   const key = queue.join('|');
   const [step, setStep] = useState(0);
   useEffect(() => {
@@ -65,8 +65,18 @@ export interface PlanchetteProps {
 
 export function Planchette({ phase, queue }: PlanchetteProps) {
   const reduced = usePrefersReducedMotion();
+  const step = usePlanchetteStep(queue, phase === 'scanning', reduced);
+  return <PlanchetteAt phase={phase} queue={queue} step={step} reduced={reduced} />;
+}
+
+export interface PlanchetteAtProps extends PlanchetteProps {
+  step: number;
+  reduced: boolean;
+}
+
+/** Draws the planchette for a given step. The caller owns the timer. */
+export function PlanchetteAt({ phase, queue, step, reduced }: PlanchetteAtProps) {
   const loop = phase === 'scanning';
-  const step = usePlanchetteStep(queue, loop, reduced);
   // With reduced motion the drift is skipped; only a final result is pointed at.
   if (reduced && loop) return null;
   const glyph = glyphAtStep(queue, step, loop);

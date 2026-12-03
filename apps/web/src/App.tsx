@@ -1,11 +1,12 @@
 import { useReducer } from 'react';
 import { Board, PALETTE } from './board/Board';
-import { Controls } from './board/Controls';
+import { CancelSlot, Controls } from './board/Controls';
 import { EXPLANATION, UNSUPPORTED_NOTICE, initialControlState } from './board/controlState';
 import { SeanceLog } from './board/SeanceLog';
 import { reducer } from './board/state';
 import { FOCUS_CSS } from './focusStyles';
-import { THEME_CSS } from './theme';
+import { Logo } from './Logo';
+import { FOOTER_TEXT, THEME_CSS } from './theme';
 import { ExportPanel } from './export/ExportPanel';
 import { exportInputFromState } from './export/model';
 import { useInterrogation } from './registers/interrogation';
@@ -51,11 +52,7 @@ export function App() {
         onDevice={(deviceId) => dispatch({ type: 'set_device', deviceId })}
         onSummon={summon}
       />
-      {running && (
-        <button type="button" onClick={cancel}>
-          Cancel
-        </button>
-      )}
+      <CancelSlot active={running} onCancel={cancel} />
       {message !== '' && (
         <p role="alert" style={{ color: PALETTE.parchment }}>
           {message}

@@ -50,3 +50,10 @@
   - [x] 9.5 Draw a heart-shaped planchette with a round window over the current glyph, keeping reduced motion and AA contrast
   - [x] 9.6 Run all tests and tsc
   - _Requirements: 2.1, 2.2, 2.3, 3.1, 4.1, 6.1, 6.2, 6.3_
+- [x] 10. Deploy, fixes and look and feel
+  - [x] 10.1 Set the Vite base to /necrobaud/ for production and add the GitHub Pages deploy workflow
+  - [x] 10.2 Show The board says only after the planchette finishes, reserve space for Cancel, show the current scan attempt under the board
+  - [x] 10.3 Self-hosted fonts, logo with candle flicker and tagline, drifting fog, ghost favicon, footer and 390 px layout
+  - [x] 10.4 Board decorations in SVG, dark cards with parchment headings, zebra register table with change highlight
+  - [x] 10.5 Run all tests, tsc and the production build
+  - _Requirements: 1.1, 2.1, 2.2, 2.3, 4.1, 6.1, 6.2, 6.3_

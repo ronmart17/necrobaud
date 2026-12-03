@@ -299,6 +299,73 @@
         "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
         "timestamp": 1796318635201
       }
+    ],
+    "10.2 Show The board says only after the planchette finishes, reserve space for Cancel, show the current scan attempt under the board": [
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796319223874
+      },
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796319637499
+      }
+    ],
+    "10.1 Set the Vite base to /necrobaud/ for production and add the GitHub Pages deploy workflow": [
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796319228338
+      },
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796319635409
+      }
+    ],
+    "10.3 Self-hosted fonts, logo with candle flicker and tagline, drifting fog, ghost favicon, footer and 390 px layout": [
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796319643074
+      },
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796320118966
+      }
+    ],
+    "10.4 Board decorations in SVG, dark cards with parchment headings, zebra register table with change highlight": [
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796320121474
+      },
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796320603286
+      }
+    ],
+    "10.5 Run all tests, tsc and the production build": [
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796320604773
+      },
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796320920718
+      }
+    ],
+    "10. Deploy, fixes and look and feel": [
+      {
+        "executionId": "939b5f90-1d60-48e8-9c72-f44e817c6b03",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796320922229
+      }
     ]
   }
 }

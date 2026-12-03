@@ -12,6 +12,27 @@ export interface ControlsProps {
   onSummon: () => void;
 }
 
+/**
+ * Cancel button in a fixed-size slot. Without an active run it keeps its space but is
+ * invisible, disabled and out of the tab order and the accessibility tree.
+ */
+export function CancelSlot({ active, onCancel }: { active: boolean; onCancel: () => void }) {
+  return (
+    <div className="nb-cancel-slot" style={{ height: 44, minWidth: 96, margin: '8px 0' }}>
+      <button
+        type="button"
+        onClick={onCancel}
+        disabled={!active}
+        tabIndex={active ? 0 : -1}
+        aria-hidden={active ? undefined : true}
+        style={{ visibility: active ? 'visible' : 'hidden', height: '100%', minWidth: 96 }}
+      >
+        Cancel
+      </button>
+    </div>
+  );
+}
+
 export function Controls({ state, webSerial, onMode, onDevice, onSummon }: ControlsProps) {
   const modes = availableModes(webSerial);
   return (

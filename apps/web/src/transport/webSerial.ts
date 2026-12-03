@@ -24,6 +24,8 @@ export interface SerialPortLike {
     stopBits: number;
   }): Promise<void>;
   close(): Promise<void>;
+  /** Optional in the interface so test fakes may omit it; real Web Serial ports have it. */
+  setSignals?(signals: { dataTerminalReady?: boolean; requestToSend?: boolean }): Promise<void>;
 }
 export interface SerialLike {
   requestPort(): Promise<SerialPortLike>;
@@ -110,6 +112,14 @@ export function createWebSerialTransport(options: WebSerialOptions = {}): Transp
         if (p.readable === null || p.writable === null) {
           await p.close();
           return err({ kind: 'io', message: 'port is not readable and writable' });
+        }
+        // Release DTR and RTS. On ESP32 and many USB-serial boards these lines drive the
+        // reset/boot pins, and leaving them asserted keeps the device from answering.
+        // The boot flush below then covers the restart this may cause.
+        try {
+          await p.setSignals?.({ dataTerminalReady: false, requestToSend: false });
+        } catch {
+          // Some adapters do not support control lines; carry on.
         }
         port = p;
         flushing = true;

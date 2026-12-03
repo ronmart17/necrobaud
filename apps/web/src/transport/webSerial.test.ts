@@ -17,6 +17,7 @@ interface FakePort {
   push(bytes: Uint8Array): void;
   written: Uint8Array[];
   opened: Array<Parameters<SerialPortLike['open']>[0]>;
+  signals: Array<{ dataTerminalReady?: boolean; requestToSend?: boolean }>;
 }
 
 function createFakePort(): FakePort {
@@ -25,6 +26,7 @@ function createFakePort(): FakePort {
   let cancelled = false;
   const written: Uint8Array[] = [];
   const opened: FakePort['opened'] = [];
+  const signals: FakePort['signals'] = [];
   const reader: SerialReaderLike = {
     read() {
       if (cancelled) return Promise.resolve({ done: true });
@@ -57,9 +59,14 @@ function createFakePort(): FakePort {
       return Promise.resolve();
     },
     close: () => Promise.resolve(),
+    setSignals: (sig) => {
+      signals.push(sig);
+      return Promise.resolve();
+    },
   };
   return {
     port,
+    signals,
     written,
     opened,
     push(bytes) {
@@ -117,6 +124,7 @@ describe('web serial transport', () => {
     expect(delays).toEqual([2000]);
     expect(got).toEqual([[0x11, 0x03]]);
     expect(fake.opened[0]).toEqual({ baudRate: 9600, dataBits: 8, parity: 'even', stopBits: 1 });
+    expect(fake.signals).toEqual([{ dataTerminalReady: false, requestToSend: false }]);
 
     expect((await t.write(Uint8Array.of(1, 2, 3))).ok).toBe(true);
     expect(fake.written.map((w) => [...w])).toEqual([[1, 2, 3]]);

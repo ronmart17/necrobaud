@@ -5,5 +5,8 @@
   "workspaces": [
     "packages/*",
     "apps/*"
-  ]
+  ],
+  "scripts": {
+    "docs:devices": "node scripts/generate-devices-doc.mjs"
+  }
 }

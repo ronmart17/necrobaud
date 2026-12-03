@@ -12,6 +12,7 @@ import {
   LOGO_GLOW_WORST,
   PARCHMENT_STOPS,
   TABLE,
+  TAGLINE_COLOR,
 } from './theme';
 import { AA_LARGE, AA_NORMAL, contrastRatio, parseHex } from './contrast';
 
@@ -61,6 +62,9 @@ const PAIRS: readonly Pair[] = [
   { use: 'logo text in candle on page under the strongest flicker glow', fg: P.candle, bg: LOGO_GLOW_WORST, min: AA_LARGE },
   { use: 'tagline on page', fg: P.parchment, bg: P.background, min: AA_NORMAL },
   { use: 'tagline on page under two fog layers', fg: P.parchment, bg: FOG_WORST, min: AA_NORMAL },
+  { use: 'muted tagline on page', fg: TAGLINE_COLOR, bg: P.background, min: AA_NORMAL },
+  { use: 'muted tagline on page under two fog layers', fg: TAGLINE_COLOR, bg: FOG_WORST, min: AA_NORMAL },
+  { use: 'muted tagline under the board glow', fg: TAGLINE_COLOR, bg: GLOW_WORST, min: AA_NORMAL },
   { use: 'footer text on page', fg: P.parchment, bg: P.background, min: AA_NORMAL },
   { use: 'footer text on page under two fog layers', fg: P.parchment, bg: FOG_WORST, min: AA_NORMAL },
   { use: 'headings in candle on page under two fog layers', fg: P.candle, bg: FOG_WORST, min: AA_NORMAL },

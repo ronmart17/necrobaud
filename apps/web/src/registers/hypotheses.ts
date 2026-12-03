@@ -192,8 +192,25 @@ export function combineWords(high: number, low: number): number {
   return high * 0x10000 + low;
 }
 
+/** Raw ranges that any single-register measurement rule accepts: voltage, frequency, temperature, power. */
+const STANDALONE_RANGES: readonly (readonly [number, number])[] = [
+  ...RULES.flatMap((rule) => ('ranges' in rule ? (rule as RangeRule).ranges : [])),
+  AC_POWER_RANGE,
+];
+
 /**
- * 32-bit counter: the combined value never decreases over time and grows at least once.
+ * A word is a plausible standalone value when any of its samples lies in a range a single-register
+ * measurement rule accepts. The high word of a real counter is small and outside those ranges for a
+ * long time, so a high word that looks like a voltage, frequency, temperature or power reading
+ * means the pair is two separate registers. Status flags are not measurements and are ignored here.
+ */
+export function isPlausibleStandalone(samples: readonly number[]): boolean {
+  return samples.some((s) => inAnyRange(s, STANDALONE_RANGES));
+}
+
+/**
+ * 32-bit counter: the combined value never decreases over time and grows at least once, and the
+ * high word is not itself a plausible standalone value (see `isPlausibleStandalone`).
  * Three or more samples give high, two give medium. A constant value is not a counter (none).
  * Samples are paired by index; the shorter series decides the length.
  */
@@ -203,6 +220,7 @@ export function counterConfidence(
 ): Score {
   const n = Math.min(highSamples.length, lowSamples.length);
   if (n < 2) return 'none';
+  if (isPlausibleStandalone(highSamples.slice(0, n))) return 'none';
   let grew = false;
   let previous = -1;
   for (let i = 0; i < n; i++) {

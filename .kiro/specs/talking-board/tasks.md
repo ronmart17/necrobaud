@@ -57,3 +57,9 @@
   - [x] 10.4 Board decorations in SVG, dark cards with parchment headings, zebra register table with change highlight
   - [x] 10.5 Run all tests, tsc and the production build
   - _Requirements: 1.1, 2.1, 2.2, 2.3, 4.1, 6.1, 6.2, 6.3_
+- [x] 11. Hypothesis fixes, hooks and README
+  - [x] 11.1 Write regression tests first, then fix the frequency, 32-bit counter and AC power hypotheses for the Possessed inverter
+  - [x] 11.2 Make the tagline visible under the logo
+  - [x] 11.3 Add the Codec guardian and New ghost hooks and generate docs/devices.md
+  - [x] 11.4 Run all tests and tsc, then rewrite README.md with counted test numbers
+  - _Requirements: 4.1, 4.2, 6.1_

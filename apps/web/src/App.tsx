@@ -39,7 +39,7 @@ export function App() {
   return (
     <main className="nb-page">
       <style>{FOCUS_CSS + THEME_CSS}</style>
-      <h1 style={{ color: PALETTE.candle }}>Necrobaud</h1>
+      <Logo />
       {!webSerial && (
         <p role="note" style={{ color: PALETTE.parchment }}>
           {UNSUPPORTED_NOTICE}

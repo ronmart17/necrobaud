@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Codec guardian",
+  "description": "Runs the codec type check and tests whenever a file in packages/codec/src changes",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/codec/src/**"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file in packages/codec/src changed. Run `npm run typecheck --workspace @necrobaud/codec` and then `npm test --workspace @necrobaud/codec` from the repository root (both are terminating commands). If either fails, report which command failed, the failing file and test names, and the first error messages. Do not change code unless asked. If both pass, reply with one line saying so."
+  }
+}

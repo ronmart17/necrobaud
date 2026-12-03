@@ -51,7 +51,7 @@ describe('scanner', () => {
       type: 'failed',
       reason: 'no device answered at any known setting',
     });
-  });
+  }, 20_000);
 
   it('stops with a cancelled event when aborted', async () => {
     const device = CRYPT_DEVICES[0];

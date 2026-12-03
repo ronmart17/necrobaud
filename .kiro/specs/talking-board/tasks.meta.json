@@ -366,6 +366,61 @@
         "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
         "timestamp": 1796320922229
       }
+    ],
+    "11.1 Write regression tests first, then fix the frequency, 32-bit counter and AC power hypotheses for the Possessed inverter": [
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796321206754
+      },
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796322031133
+      }
+    ],
+    "11.2 Make the tagline visible under the logo": [
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796321209048
+      },
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796322034529
+      }
+    ],
+    "11.3 Add the Codec guardian and New ghost hooks and generate docs/devices.md": [
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796321210368
+      },
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796322037566
+      }
+    ],
+    "11.4 Run all tests and tsc, then rewrite README.md with counted test numbers": [
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796322044626
+      },
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796322692721
+      }
+    ],
+    "11. Hypothesis fixes, hooks and README": [
+      {
+        "executionId": "63ed444d-108f-47b9-9783-d80b79c15caa",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796322694056
+      }
     ]
   }
 }

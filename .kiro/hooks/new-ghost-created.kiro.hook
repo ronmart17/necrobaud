@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "New ghost (created)",
+  "description": "Same as New ghost, for newly created virtual device descriptors",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["apps/web/src/crypt/devices/*.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A virtual device descriptor in apps/web/src/crypt/devices was created. Do these steps in order. 1) Run `npm run docs:devices` from the repository root; it rewrites docs/devices.md (name, baud, framing, address, register count for every descriptor). 2) Open apps/web/src/crypt/devices/index.ts and make sure the descriptor file is imported and listed in RAW; add it if missing. The scanner tests in apps/web/src/summoning/scanner.test.ts iterate over CRYPT_DEVICES, so a device listed there is covered; also confirm apps/web/src/crypt/devices/devices.test.ts (which checks every *.json file is registered and valid) passes. 3) Run `npm test --workspace @necrobaud/web -- src/summoning/scanner.test.ts src/crypt` and report any failure clearly. Do not touch apps/web/src/registers."
+  }
+}

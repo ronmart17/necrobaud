@@ -1,6 +1,6 @@
 import { FOCUS_CSS as css } from './focusStyles';
 import { CHANGED_BG } from './theme';
-import { DISPLAY, FOOTER_TEXT, NARROW_QUERY, SERIF, TAGLINE, THEME_CSS, TOUCH_TARGET } from './theme';
+import { DISPLAY, FOOTER_TEXT, NARROW_QUERY, SERIF, TAGLINE, TAGLINE_COLOR, THEME_CSS, TOUCH_TARGET } from './theme';
 import { Logo } from './Logo';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -209,5 +209,26 @@ describe('look and feel (task 10.3)', () => {
     expect(logo).toContain('Necrobaud');
     expect(logo).toContain(TAGLINE);
     expect(FOOTER_TEXT).toBe('Built with Kiro for Kiroween 2026');
+  });
+  it('puts the tagline as a plain HTML paragraph after the wordmark, outside any SVG', () => {
+    const logo = renderToStaticMarkup(<Logo />);
+    const wordmark = logo.indexOf('>Necrobaud<');
+    const tagline = logo.indexOf(`<p class="nb-tagline">${TAGLINE}</p>`);
+    expect(wordmark).toBeGreaterThan(-1);
+    expect(tagline).toBeGreaterThan(wordmark);
+    expect(logo.slice(logo.lastIndexOf('</svg>'))).toContain(TAGLINE);
+    expect(logo.slice(0, logo.lastIndexOf('</svg>'))).not.toContain(TAGLINE);
+  });
+  it('styles the tagline as visible, centred, readable text', () => {
+    const rule = /\.nb-tagline\s*{([^}]*)}/.exec(THEME_CSS)?.[1] ?? '';
+    expect(rule).not.toBe('');
+    expect(rule).not.toMatch(/display:\s*none|visibility:\s*hidden|opacity:\s*0\b|overflow:\s*hidden|clip|height:\s*0|text-indent|position:\s*absolute/);
+    expect(rule).toContain('text-align: center');
+    expect(rule).toContain('font-style: italic');
+    expect(rule).toContain(`color: ${TAGLINE_COLOR}`);
+    expect(rule).not.toContain('nowrap');
+    const size = /font-size:\s*([\d.]+)rem/.exec(rule)?.[1];
+    expect(Number(size) * 16).toBeGreaterThanOrEqual(14);
+    expect(/\.nb-tagline[^{]*{[^}]*z-index/.test(THEME_CSS)).toBe(false);
   });
 });

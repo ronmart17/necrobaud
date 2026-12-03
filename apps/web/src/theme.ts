@@ -80,6 +80,8 @@ export const TABLE = {
 } as const;
 
 export const TAGLINE = 'Speak with machines whose makers are gone';
+/** Slightly muted parchment for the tagline. Checked in contrast.test.ts on the page and under fog. */
+export const TAGLINE_COLOR = '#c4b38d';
 export const FOOTER_TEXT = 'Built with Kiro for Kiroween 2026';
 
 /** Smallest touch target in px (WCAG 2.5.5 and common mobile guidance). */
@@ -133,7 +135,8 @@ body::after {
     radial-gradient(ellipse 30% 25% at 30% 80%, rgba(160, 150, 180, 0.08), rgba(160, 150, 180, 0) 70%);
 }
 .nb-page { position: relative; z-index: 1; }
-.nb-logo { display: flex; align-items: center; gap: 12px; margin: 0; }
+.nb-header { text-align: center; }
+.nb-logo { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; }
 .nb-logo-text {
   font-family: ${DISPLAY};
   font-weight: 700;
@@ -143,7 +146,19 @@ body::after {
   text-shadow: 0 0 14px rgba(240, 164, 58, 0.45);
 }
 .nb-flame { width: 1.1em; height: auto; font-size: clamp(2rem, 8vw, 3.25rem); flex: none; }
-.nb-tagline { margin: 4px 0 16px; font-style: italic; font-size: 1.15rem; color: ${PALETTE.parchment}; }
+.nb-tagline {
+  display: block;
+  margin: 4px auto 16px;
+  max-width: 100%;
+  text-align: center;
+  font-family: ${SERIF};
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: ${TAGLINE_COLOR};
+  white-space: normal;
+  text-wrap: balance;
+}
 .nb-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(217, 199, 161, 0.25); text-align: center; color: ${PALETTE.parchment}; }
 .nb-page { overflow-wrap: anywhere; }
 pre { max-width: 100%; overflow-x: auto; }

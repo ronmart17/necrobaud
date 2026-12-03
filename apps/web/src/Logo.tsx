@@ -13,7 +13,7 @@ function Flame() {
 
 export function Logo() {
   return (
-    <header>
+    <header className="nb-header">
       <h1 className="nb-logo">
         <Flame />
         <span className="nb-logo-text">Necrobaud</span>

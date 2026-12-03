@@ -41,7 +41,9 @@ To use it with Necrobaud:
 3. Switch the mode to **Hardware** and choose the serial port in the browser prompt.
 4. Press **Summon**.
 
-**Status:** both firmware environments (`possessed` and `haunted`) build with PlatformIO. The native unit tests are written but have not been run on the development machine, because it has no host C++ compiler. The firmware has not been flashed to a board and has not been verified end to end against the web app.
+**Status:** both firmware environments (`possessed` and `haunted`) build with PlatformIO, and the 41 native unit tests pass for both profiles. The `possessed` profile has been flashed to an ESP32 DevKit V1 and verified end to end: Necrobaud found it at 9600 baud, 8E1, address 17 and read its registers live. The `haunted` profile has not been tried on a board yet.
+
+If a board does not answer: many USB-serial adapters wire DTR and RTS to the ESP32 reset and boot pins, and an ESP32 held by those lines stays silent. Necrobaud releases both lines right after opening the port, then waits out the reboot.
 
 ## How it works
 
@@ -101,7 +103,7 @@ Web Serial needs a secure context. `localhost` works for development.
 - Web Serial works only in desktop Chrome and Edge. Other browsers get Crypt mode only.
 - Only Modbus RTU is supported, and only read functions 01 to 04.
 - Type and scale hypotheses are guesses from deterministic rules. Check them against the real device.
-- The ESP32 firmware (`firmware/esp32-possessed`) has not been flashed to a board or verified end to end with Necrobaud. See [Real hardware](#real-hardware).
+- Only the `possessed` firmware profile has been verified on a real board; `haunted` has not. See [Real hardware](#real-hardware).
 - The read-only MCP server (`mcp/`) is planned and not in the repository yet.
 
 ## License

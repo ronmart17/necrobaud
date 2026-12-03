@@ -5,9 +5,18 @@ import { finalStep, glyphAtStep, GLYPH_MS, nextStep } from './queue';
 import type { Phase } from './state';
 
 const CANDLE = PALETTE.candle;
-const INK = PALETTE.ink;
-/** The candle colour is only 1.3:1 on parchment, so the outer ring uses ink (3:1 UI contrast). */
+/** Heart fill. Dark wine gives at least 3:1 against parchment (candle is only 1.3:1). */
+export const BODY = PALETTE.wine;
+/** Heart outline, also at least 3:1 against parchment. */
 export const RING = PALETTE.ink;
+/** Radius of the round window centred on the current glyph. */
+export const WINDOW_RADIUS = 28;
+/** Heart outline centred on the origin plus a circular window; filled with evenodd so the window is transparent. */
+export const PLANCHETTE_PATH =
+  'M0 54 C-22 38 -56 14 -56 -14 C-56 -36 -40 -48 -25 -48 C-13 -48 -4 -42 0 -32 ' +
+  'C4 -42 13 -48 25 -48 C40 -48 56 -36 56 -14 C56 14 22 38 0 54 Z ' +
+  `M${WINDOW_RADIUS} 0 A${WINDOW_RADIUS} ${WINDOW_RADIUS} 0 1 0 ${-WINDOW_RADIUS} 0 ` +
+  `A${WINDOW_RADIUS} ${WINDOW_RADIUS} 0 1 0 ${WINDOW_RADIUS} 0 Z`;
 
 /** True when the user asks the system for less motion. Updates live. */
 export function usePrefersReducedMotion(): boolean {
@@ -71,10 +80,9 @@ export function Planchette({ phase, queue }: PlanchetteProps) {
         transition: reduced ? 'none' : `transform ${GLYPH_MS}ms ease-in-out`,
       }}
     >
-      <circle r={44} fill="none" stroke={RING} strokeWidth={5} />
-      <circle r={44} fill={CANDLE} fillOpacity={0.18} />
-      <circle r={38} fill="none" stroke={CANDLE} strokeWidth={3} />
-      <circle r={4} fill={INK} />
+      {/* Heart body with a round window cut out (evenodd), so the glyph shows through. */}
+      <path d={PLANCHETTE_PATH} fillRule="evenodd" fill={BODY} stroke={RING} strokeWidth={4} strokeLinejoin="round" />
+      <circle r={WINDOW_RADIUS} fill="none" stroke={CANDLE} strokeWidth={3} />
     </g>
   );
 }

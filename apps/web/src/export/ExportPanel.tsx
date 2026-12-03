@@ -41,7 +41,7 @@ export function ExportPanel({ input }: ExportPanelProps) {
           );
         })}
       </div>
-      {files === undefined && <p>Find a device to enable export.</p>}
+      {files === undefined && <p>Find a device and read its registers to enable export.</p>}
     </section>
   );
 }

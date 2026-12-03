@@ -1,7 +1,8 @@
 import { applyEdit } from '../registers/edit';
 import type { RegisterEdit } from '../registers/edit';
-import type { Hypothesis } from '../registers/hypotheses';
+import type { Hypothesis, RegisterHypothesis } from '../registers/hypotheses';
 import type { RegisterReading, SweepFunction } from '../registers/sweep';
+import { NO_DEVICE_REASON } from '../summoning/scanner';
 import type { ScanEvent } from '../summoning/scanner';
 import type { SerialConfig } from '../transport/types';
 
@@ -62,6 +63,7 @@ export interface State {
 export type Action =
   | { type: 'scan'; event: ScanEvent }
   | { type: 'registers'; readings: readonly RegisterReading[] }
+  | { type: 'hypotheses'; items: readonly RegisterHypothesis[] }
   | { type: 'edit_register'; fn: SweepFunction; register: number; edit: RegisterEdit }
   | { type: 'set_mode'; mode: Mode }
   | { type: 'set_device'; deviceId: string }
@@ -131,8 +133,60 @@ export function logEntryFor(event: ScanEvent): LogEntry {
   }
 }
 
+function sameConfig(a: SerialConfig, b: SerialConfig): boolean {
+  return (
+    a.baud === b.baud && a.dataBits === b.dataBits && a.parity === b.parity && a.stopBits === b.stopBits
+  );
+}
+
+/** "No answer at 9600 baud 8N1": the settings were tried and nothing confirmed. */
+export function noAnswerEntry(config: SerialConfig): LogEntry {
+  return {
+    outcome: 'failed',
+    config,
+    text: `No answer at ${describeConfig(config)}`,
+  };
+}
+
+/** Settings still being tried: the newest entry with settings, unless it is a "No answer" line. */
+function openConfig(log: readonly LogEntry[]): SerialConfig | undefined {
+  const latest = log.find((entry) => entry.config !== undefined);
+  return latest !== undefined && latest.outcome !== 'failed' ? latest.config : undefined;
+}
+
+/**
+ * Transcript lines for one event, newest first. Adds a "No answer" line when the scan moves
+ * on from settings, and marks the repeated probe of the same address as "Confirming".
+ */
+export function entriesFor(event: ScanEvent, log: readonly LogEntry[]): LogEntry[] {
+  const entry = logEntryFor(event);
+  const open = openConfig(log);
+  switch (event.type) {
+    case 'trying': {
+      const previous = log.find((e) => e.outcome === 'trying');
+      const confirming =
+        previous?.config !== undefined &&
+        previous.address === event.address &&
+        sameConfig(previous.config, event.config) &&
+        log[0]?.outcome === 'trying';
+      const line: LogEntry = confirming
+        ? { ...entry, text: `Confirming ${describeConfig(event.config)}, address ${event.address}` }
+        : entry;
+      return open !== undefined && !sameConfig(open, event.config) ? [line, noAnswerEntry(open)] : [line];
+    }
+    case 'heard':
+      return open !== undefined && !sameConfig(open, event.config) ? [entry, noAnswerEntry(open)] : [entry];
+    case 'failed':
+      return event.reason === NO_DEVICE_REASON && open !== undefined
+        ? [entry, noAnswerEntry(open)]
+        : [entry];
+    case 'confirmed':
+      return [entry];
+  }
+}
+
 function reduceScan(state: State, event: ScanEvent): State {
-  const log = [logEntryFor(event), ...state.log];
+  const log = [...entriesFor(event, state.log), ...state.log];
   switch (event.type) {
     case 'trying':
       return { ...state, phase: 'scanning', found: undefined, log, glyphQueue: [...DRIFT_GLYPHS] };
@@ -193,12 +247,31 @@ export function mergeReadings(
     .sort(byAddress);
 }
 
+/**
+ * Sets the rule hypothesis of each row. Only `hypothesis` changes, so the user's inline
+ * edits of name, scale and unit are never overwritten. Rows without a guess lose the old one.
+ */
+export function applyHypotheses(
+  rows: readonly RegisterRow[],
+  items: readonly RegisterHypothesis[],
+): RegisterRow[] {
+  const byKey = new Map<string, RegisterHypothesis>();
+  for (const item of items) byKey.set(`${item.fn}:${item.register}`, item);
+  return rows.map((row) => {
+    const { hypothesis: _old, ...rest } = row;
+    const item = byKey.get(`${row.fn}:${row.register}`);
+    return item === undefined ? rest : { ...rest, hypothesis: item.hypothesis };
+  });
+}
+
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'scan':
       return reduceScan(state, action.event);
     case 'registers':
       return { ...state, registers: mergeReadings(state.registers, action.readings) };
+    case 'hypotheses':
+      return { ...state, registers: applyHypotheses(state.registers, action.items) };
     case 'edit_register':
       return {
         ...state,

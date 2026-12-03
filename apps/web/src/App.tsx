@@ -5,17 +5,39 @@ import { EXPLANATION, UNSUPPORTED_NOTICE, initialControlState } from './board/co
 import { SeanceLog } from './board/SeanceLog';
 import { reducer } from './board/state';
 import { FOCUS_CSS } from './focusStyles';
+import { THEME_CSS } from './theme';
 import { ExportPanel } from './export/ExportPanel';
+import { exportInputFromState } from './export/model';
+import { useInterrogation } from './registers/interrogation';
 import { RegisterTable } from './registers/RegisterTable';
+import { useSummon } from './summoning/summon';
 import { isWebSerialSupported } from './transport/webSerial';
 
 const webSerial = isWebSerialSupported();
 
 export function App() {
   const [state, dispatch] = useReducer(reducer, undefined, () => initialControlState());
+  const interrogation = useInterrogation(dispatch);
+  const { start, stop } = interrogation;
+  const summoning = useSummon({
+    mode: state.mode,
+    deviceId: state.deviceId,
+    dispatch,
+    onConfirmed: start,
+  });
+  const running = summoning.running || state.phase === 'found';
+  const message = summoning.message !== '' ? summoning.message : interrogation.message;
+  const summon = (): void => {
+    stop();
+    summoning.summon();
+  };
+  const cancel = (): void => {
+    summoning.cancel();
+    stop();
+  };
   return (
-    <main style={{ background: PALETTE.background, minHeight: '100vh', padding: 24 }}>
-      <style>{FOCUS_CSS}</style>
+    <main className="nb-page">
+      <style>{FOCUS_CSS + THEME_CSS}</style>
       <h1 style={{ color: PALETTE.candle }}>Necrobaud</h1>
       {!webSerial && (
         <p role="note" style={{ color: PALETTE.parchment }}>
@@ -27,21 +49,25 @@ export function App() {
         webSerial={webSerial}
         onMode={(mode) => dispatch({ type: 'set_mode', mode })}
         onDevice={(deviceId) => dispatch({ type: 'set_device', deviceId })}
-        onSummon={() => dispatch({ type: 'summon' })}
+        onSummon={summon}
       />
+      {running && (
+        <button type="button" onClick={cancel}>
+          Cancel
+        </button>
+      )}
+      {message !== '' && (
+        <p role="alert" style={{ color: PALETTE.parchment }}>
+          {message}
+        </p>
+      )}
       <Board state={state} />
       <p style={{ color: PALETTE.parchment }}>{EXPLANATION}</p>
       <RegisterTable
         rows={state.registers}
         onEdit={(fn, register, edit) => dispatch({ type: 'edit_register', fn, register, edit })}
       />
-      <ExportPanel
-        input={
-          state.found === undefined
-            ? undefined
-            : { deviceId: state.deviceId, found: state.found, registers: state.registers }
-        }
-      />
+      <ExportPanel input={exportInputFromState(state)} />
       <SeanceLog log={state.log} />
     </main>
   );

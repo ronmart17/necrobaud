@@ -4,6 +4,7 @@ import type { RegisterRow } from '../board/state';
 import { editErrorText, MAX_TEXT_LENGTH, parseEdit } from './edit';
 import type { RegisterEdit } from './edit';
 import { rowKey, toRowViews } from './tableModel';
+import { MONO as MONO_FONT } from '../theme';
 
 export interface RegisterTableProps {
   rows: readonly RegisterRow[];
@@ -85,7 +86,7 @@ export function RowEditor({ row, label, onEdit }: RowEditorProps) {
 }
 
 const CELL: React.CSSProperties = { padding: '4px 10px', textAlign: 'left' };
-const MONO: React.CSSProperties = { ...CELL, fontFamily: 'monospace' };
+const MONO: React.CSSProperties = { ...CELL, fontFamily: MONO_FONT };
 /** Candle-tinted background with parchment text keeps AA contrast on the dark theme. */
 export const CHANGED_BG = '#3a2a10';
 

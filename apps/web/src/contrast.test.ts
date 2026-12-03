@@ -1,8 +1,9 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { PALETTE } from './board/palette';
-import { RING } from './board/Planchette';
+import { BODY, RING } from './board/Planchette';
 import { CHANGED_BG } from './registers/RegisterTable';
+import { CONTROLS as C, GLOW_WORST, PARCHMENT_STOPS } from './theme';
 import { AA_LARGE, AA_NORMAL, contrastRatio, parseHex } from './contrast';
 
 describe('contrastRatio', () => {
@@ -49,7 +50,9 @@ const PAIRS: readonly Pair[] = [
   { use: 'changed raw value in candle', fg: P.candle, bg: CHANGED_BG, min: AA_NORMAL },
   { use: 'focus outline on page', fg: P.candle, bg: P.background, min: AA_LARGE },
   { use: 'board frame on parchment', fg: P.ink, bg: P.parchment, min: AA_LARGE },
-  { use: 'planchette ring on board', fg: RING, bg: P.parchment, min: AA_LARGE },
+  { use: 'planchette outline on board', fg: RING, bg: P.parchment, min: AA_LARGE },
+  { use: 'planchette heart fill on board', fg: BODY, bg: P.parchment, min: AA_LARGE },
+  { use: 'planchette window ring on heart fill', fg: P.candle, bg: BODY, min: AA_LARGE },
 ];
 
 describe('dark theme contrast (Requirement 6.3)', () => {

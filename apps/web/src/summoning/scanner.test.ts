@@ -17,7 +17,9 @@ describe('scanner', () => {
   it('lists 32 settings, common bauds first', () => {
     const configs = scanConfigs();
     expect(configs).toHaveLength(SCAN_BAUDS.length * 4);
-    expect(configs[0]).toEqual({ baud: 9600, dataBits: 8, parity: 'even', stopBits: 1 });
+    expect(configs[0]).toEqual({ baud: 9600, dataBits: 8, parity: 'none', stopBits: 1 });
+    expect(configs[1]).toEqual({ baud: 9600, dataBits: 8, parity: 'even', stopBits: 1 });
+    expect(configs[2]).toEqual({ baud: 9600, dataBits: 8, parity: 'odd', stopBits: 1 });
     expect(configs[3]).toEqual({ baud: 9600, dataBits: 8, parity: 'none', stopBits: 2 });
     expect(configs[4]?.baud).toBe(19200);
   });

@@ -3,10 +3,10 @@ import { Planchette } from './Planchette';
 import { resultText } from './queue';
 import { PALETTE } from './palette';
 import type { State } from './state';
+import { SERIF } from '../theme';
 
 export { PALETTE };
 
-const SERIF = 'Georgia, "Times New Roman", serif';
 
 function fontSize(glyph: string): number {
   return glyph.length > 2 ? 34 : glyph.length === 1 ? 40 : 44;
@@ -20,13 +20,14 @@ export function Board({ state }: BoardProps) {
   const text = resultText(state);
   return (
     <figure style={{ margin: 0 }}>
+      <div className="nb-board">
       <svg
         viewBox={`0 0 ${BOARD_WIDTH} ${BOARD_HEIGHT}`}
         role="img"
         aria-label="Spirit board with the letters A to Z, the digits 0 to 9, YES, NO and GOODBYE"
         style={{ width: '100%', maxWidth: 960, height: 'auto', display: 'block' }}
       >
-        <rect width={BOARD_WIDTH} height={BOARD_HEIGHT} rx={28} fill={PALETTE.parchment} />
+        <rect width={BOARD_WIDTH} height={BOARD_HEIGHT} rx={28} fill="none" />
         <rect
           x={14}
           y={14}
@@ -46,10 +47,11 @@ export function Board({ state }: BoardProps) {
         </g>
         <Planchette phase={state.phase} queue={state.glyphQueue} />
       </svg>
+      </div>
       <figcaption
         role="status"
         aria-live="polite"
-        style={{ color: PALETTE.parchment, fontFamily: SERIF, minHeight: '1.5em', marginTop: 8 }}
+        style={{ color: PALETTE.parchment, fontFamily: SERIF, minHeight: '1.5em', marginTop: 20 }}
       >
         {text}
       </figcaption>

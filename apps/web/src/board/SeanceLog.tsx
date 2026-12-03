@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PALETTE } from './Board';
 import { NO_BYTES_TEXT, hexLines } from './logHex';
 import type { LogEntry } from './state';
+import { MONO } from '../theme';
 
 export interface SeanceLogProps {
   /** Newest first, as kept by the reducer. */
@@ -37,10 +38,10 @@ export function SeanceLog({ log, initialHex = false }: SeanceLogProps) {
 function HexLines({ entry }: { entry: LogEntry }) {
   const lines = hexLines(entry);
   if (lines.length === 0) {
-    return <div style={{ fontFamily: 'monospace', opacity: 0.7 }}>{NO_BYTES_TEXT}</div>;
+    return <div style={{ fontFamily: MONO, opacity: 0.7 }}>{NO_BYTES_TEXT}</div>;
   }
   return (
-    <div style={{ fontFamily: 'monospace' }}>
+    <div style={{ fontFamily: MONO }}>
       {lines.map((line) => (
         <div key={line}>{line}</div>
       ))}

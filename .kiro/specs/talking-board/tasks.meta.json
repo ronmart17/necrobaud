@@ -153,6 +153,152 @@
         "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
         "timestamp": 1796316535893
       }
+    ],
+    "8.1 Fix the codec tsconfig so TextEncoder in crc.test.ts type-checks": [
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316767547
+      },
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316805803
+      }
+    ],
+    "8.2 Run the summoning scanner on Summon against the selected transport and dispatch every ScanEvent to the reducer": [
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316806471
+      },
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316945588
+      }
+    ],
+    "8.3 On confirmed, start the register sweep and refresh loop, apply hypotheses and feed the RegisterTable": [
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316944747
+      },
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317065285
+      }
+    ],
+    "8.4 Enable the ExportPanel with the real register data": [
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317066015
+      },
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317161684
+      }
+    ],
+    "8.5 Run all tests and tsc, then start the dev server": [
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317161049
+      },
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317291067
+      }
+    ],
+    "8. Wire the app end to end": [
+      {
+        "executionId": "ad2c6d2a-058f-4bfc-a416-f6b6bf051e4f",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317291590
+      }
+    ],
+    "9.1 Add the AC power (W) hypothesis rule and lower confidence by one level on holding registers": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317504807
+      },
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317666005
+      }
+    ],
+    "9.2 Change the scan framing order to 8N1, 8E1, 8O1, 8N2 and update the scan tests": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317505683
+      },
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317668451
+      }
+    ],
+    "9.3 Label the second probe of a match as Confirming and failed settings as No answer at 9600 baud 8N1 in the transcript": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317672155
+      },
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317929162
+      }
+    ],
+    "9.5 Draw a heart-shaped planchette with a round window over the current glyph, keeping reduced motion and AA contrast": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317674025
+      },
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317931412
+      }
+    ],
+    "9.4 Polish the UI: centered max-width layout, vignette and candlelight glow, parchment gradients, lining numerals, themed buttons, inputs and device picker": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796317933163
+      },
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796318420927
+      }
+    ],
+    "9.6 Run all tests and tsc": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796318422438
+      },
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796318633551
+      }
+    ],
+    "9. Improve the demo": [
+      {
+        "executionId": "5856e478-0f2e-4eb7-956c-d7fa7dea6975",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796318635201
+      }
     ]
   }
 }

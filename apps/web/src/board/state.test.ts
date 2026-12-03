@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Hypothesis } from '../registers/hypotheses';
 import type { RegisterReading } from '../registers/sweep';
 import type { ScanEvent } from '../summoning/scanner';
+import { NO_DEVICE_REASON } from '../summoning/scanner';
 import type { SerialConfig } from '../transport/types';
 import {
   GOODBYE,
@@ -104,6 +105,66 @@ describe('scan events', () => {
     expect(state.log.map((entry) => entry.outcome)).toEqual(['confirmed', 'heard', 'trying']);
   });
 });
+
+describe('transcript labels', () => {
+  const n81: SerialConfig = { baud: 9600, dataBits: 8, parity: 'none', stopBits: 1 };
+  const run = (events: ScanEvent[]): string[] =>
+    events.reduce((s, e) => reducer(s, scan(e)), initialState()).log.map((l) => l.text).reverse();
+
+  it('labels the second probe of the same address as Confirming', () => {
+    expect(run([trying, trying, confirmed])).toEqual([
+      'Trying 9600 baud 8E1, address 17',
+      'Confirming 9600 baud 8E1, address 17',
+      'Answered at 9600 baud 8E1, address 17',
+    ]);
+  });
+
+  it('does not label a probe of another address as Confirming', () => {
+    const texts = run([trying, { ...trying, address: 18 }]);
+    expect(texts.some((t) => t.startsWith('Confirming'))).toBe(false);
+  });
+
+  it('shows settings that were left behind as No answer, with the real baud and framing', () => {
+    const next: ScanEvent = { type: 'trying', config: cfg, address: 1 };
+    expect(run([{ type: 'trying', config: n81, address: 1 }, next])).toEqual([
+      'Trying 9600 baud 8N1, address 1',
+      'No answer at 9600 baud 8N1',
+      'Trying 9600 baud 8E1, address 1',
+    ]);
+  });
+
+  it('places No answer before the heard line of the next settings', () => {
+    expect(run([{ type: 'trying', config: n81, address: 1 }, heard])).toEqual([
+      'Trying 9600 baud 8N1, address 1',
+      'No answer at 9600 baud 8N1',
+      'Heard 5 byte(s) at 9600 baud 8E1',
+    ]);
+  });
+
+  it('closes the last settings when the scan runs out, but not on cancel', () => {
+    const exhausted: ScanEvent = { type: 'failed', reason: NO_DEVICE_REASON };
+    expect(run([trying, exhausted]).slice(1)).toEqual([
+      'No answer at 9600 baud 8E1',
+      'Failed: ' + NO_DEVICE_REASON,
+    ]);
+    expect(run([trying, { type: 'failed', reason: 'cancelled' }])).toHaveLength(2);
+  });
+
+  it('adds one No answer line per abandoned setting', () => {
+    fc.assert(
+      fc.property(fc.array(arbConfig, { minLength: 1, maxLength: 8 }), (configs) => {
+        const events = configs.map((config): ScanEvent => ({ type: 'trying', config, address: 1 }));
+        const log = events.reduce((s, e) => reducer(s, scan(e)), initialState()).log;
+        const switches = configs.filter((c, i) => i > 0 && !sameCfg(c, configs[i - 1])).length;
+        expect(log.filter((l) => l.text.startsWith('No answer at ')).length).toBe(switches);
+      }),
+    );
+  });
+});
+
+function sameCfg(a: SerialConfig | undefined, b: SerialConfig | undefined): boolean {
+  return a !== undefined && b !== undefined && JSON.stringify(a) === JSON.stringify(b);
+}
 
 describe('summon', () => {
   it('resets log, registers, found and queue but keeps mode and device', () => {

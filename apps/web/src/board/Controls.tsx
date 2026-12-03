@@ -47,7 +47,7 @@ export function Controls({ state, webSerial, onMode, onDevice, onSummon }: Contr
         type="button"
         onClick={onSummon}
         disabled={!canSummon(state)}
-        style={{ background: PALETTE.candle, color: PALETTE.ink, border: 0, padding: '8px 20px', fontSize: 16 }}
+        className="nb-primary"
       >
         Summon
       </button>

@@ -46,6 +46,15 @@ describe('SeanceLog', () => {
     expect(on).toContain('aria-pressed="true"');
   });
 
+  it('shows Confirming and No answer lines as text, with hex still toggling', () => {
+    const confirming: LogEntry = { outcome: 'trying', text: 'Confirming 9600 baud 8E1, address 17' };
+    const noAnswer: LogEntry = { outcome: 'failed', text: 'No answer at 9600 baud 8N1' };
+    const html = renderToStaticMarkup(<SeanceLog log={[confirming, noAnswer]} initialHex />);
+    expect(html).toContain('Confirming 9600 baud 8E1, address 17');
+    expect(html).toContain('No answer at 9600 baud 8N1');
+    expect(html).toContain('aria-pressed="true"');
+  });
+
   it('says so when the log is empty or bytes are missing', () => {
     expect(renderToStaticMarkup(<SeanceLog log={[]} />)).toContain('No attempts yet.');
     expect(renderToStaticMarkup(<SeanceLog log={[oldest]} initialHex />)).toContain(

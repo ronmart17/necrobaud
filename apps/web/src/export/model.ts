@@ -1,4 +1,4 @@
-import type { FoundDevice, RegisterRow } from '../board/state';
+import type { FoundDevice, RegisterRow, State } from '../board/state';
 import type { Confidence } from '../registers/hypotheses';
 import { registerType } from '../registers/tableModel';
 
@@ -7,6 +7,21 @@ export interface ExportInput {
   deviceId: string;
   found: FoundDevice;
   registers: readonly RegisterRow[];
+}
+
+/**
+ * Maps the reducer state to exporter input. Returns undefined until a device is found
+ * and at least one register has been read, which keeps the export buttons disabled.
+ */
+export function exportInputFromState(
+  state: Pick<State, 'deviceId' | 'found' | 'registers'>,
+): ExportInput | undefined {
+  if (state.found === undefined || state.registers.length === 0) return undefined;
+  return {
+    deviceId: state.deviceId,
+    found: state.found,
+    registers: [...state.registers],
+  };
 }
 
 /** Where a name came from: typed by the user, guessed by a rule, or a placeholder. */

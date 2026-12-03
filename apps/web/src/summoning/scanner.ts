@@ -7,6 +7,9 @@ export type ScanEvent =
   | { type: 'confirmed'; config: SerialConfig; address: number }
   | { type: 'failed'; reason: string };
 
+/** Reason of the `failed` event when every setting was tried without a confirmation. */
+export const NO_DEVICE_REASON = 'no device answered at any known setting';
+
 export interface ScanOptions {
   /** Spontaneous traffic window per setting. Default 300 ms. */
   listenMs?: number;
@@ -24,10 +27,10 @@ interface Framing {
   stopBits: 1 | 2;
 }
 
-/** 8E1, 8N1, 8O1, 8N2 in scan order. */
+/** 8N1, 8E1, 8O1, 8N2 in scan order. */
 const FRAMINGS: readonly Framing[] = [
-  { parity: 'even', stopBits: 1 },
   { parity: 'none', stopBits: 1 },
+  { parity: 'even', stopBits: 1 },
   { parity: 'odd', stopBits: 1 },
   { parity: 'none', stopBits: 2 },
 ];
@@ -166,5 +169,5 @@ export async function* scan(
     }
     await transport.close();
   }
-  yield { type: 'failed', reason: 'no device answered at any known setting' };
+  yield { type: 'failed', reason: NO_DEVICE_REASON };
 }

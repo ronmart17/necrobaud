@@ -123,7 +123,32 @@ export function statusConfidence(samples: readonly number[]): Score {
   return new Set(samples).size > 1 ? 'high' : 'medium';
 }
 
-/** Fixed rule order. On equal scores the earlier rule wins. */
+export const AC_POWER_RANGE: readonly [number, number] = [100, 10000];
+/** Relative spread between samples that counts as fluctuating. */
+export const AC_POWER_MIN_FLUCTUATION = 0.01;
+
+/**
+ * AC power: raw values in 100..10000 whose in-range samples spread by more than 1% of their maximum.
+ * A single sample cannot fluctuate, so it never matches. Confidence follows the range rule.
+ */
+export function acPowerConfidence(samples: readonly number[]): Score {
+  const inRange = samples.filter((s) => inAnyRange(s, [AC_POWER_RANGE]));
+  if (inRange.length < 2) return 'none';
+  const max = Math.max(...inRange);
+  const min = Math.min(...inRange);
+  if ((max - min) / max <= AC_POWER_MIN_FLUCTUATION) return 'none';
+  return rangeConfidence(samples, [AC_POWER_RANGE]);
+}
+
+/** Lowers confidence by one level. Low stays low. */
+export function lowerConfidence(confidence: Confidence): Confidence {
+  return confidence === 'high' ? 'medium' : 'low';
+}
+
+/**
+ * Fixed rule order, most specific first. On equal scores the earlier rule wins, so the broad
+ * AC power rule comes last and only wins when nothing narrower fits as well.
+ */
 export const RULES: readonly Rule[] = [
   rangeRule('mains-voltage', 'Mains voltage', 'V', 0.1, [[2000, 2600]]),
   rangeRule('frequency', 'Frequency', 'Hz', 0.01, [
@@ -132,6 +157,7 @@ export const RULES: readonly Rule[] = [
   ]),
   rangeRule('temperature', 'Temperature', '°C', 0.1, [[150, 900]]),
   { name: 'status-flags', label: 'Status or flags', unit: '', scale: 1, test: statusConfidence },
+  { name: 'ac-power', label: 'AC power', unit: 'W', scale: 1, test: acPowerConfidence },
 ];
 
 function toHypothesis(rule: Rule, confidence: Confidence): Hypothesis {
@@ -287,6 +313,12 @@ export function hypothesizeAll(
   return out;
 }
 
+/** Holding registers (function 03) are usually settings, so rule guesses there are less certain. */
+function adjustForKind(fn: SweepFunction, hypothesis: Hypothesis): Hypothesis {
+  if (fn !== 3 || hypothesis.source !== 'rule') return hypothesis;
+  return { ...hypothesis, confidence: lowerConfidence(hypothesis.confidence) };
+}
+
 function finish(
   head: RegisterSeries,
   registers: readonly number[],
@@ -298,7 +330,7 @@ function finish(
   if (override === undefined && guess !== undefined) hypothesis = guess;
   else if (override !== undefined && guess !== undefined) hypothesis = applyOverride(guess, override);
   else hypothesis = userHypothesis(override ?? { label: '', unit: '', scale: 1 });
-  return { fn: head.fn, register: head.register, registers, hypothesis };
+  return { fn: head.fn, register: head.register, registers, hypothesis: adjustForKind(head.fn, hypothesis) };
 }
 
 /**

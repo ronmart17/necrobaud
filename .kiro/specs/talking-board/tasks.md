@@ -35,3 +35,18 @@
   - [x] 7.1 Keyboard navigation and focus styles
   - [x] 7.2 Check contrast on the dark theme
   - _Requirements: 6.1, 6.2, 6.3_
+- [x] 8. Wire the app end to end
+  - [x] 8.1 Fix the codec tsconfig so TextEncoder in crc.test.ts type-checks
+  - [x] 8.2 Run the summoning scanner on Summon against the selected transport and dispatch every ScanEvent to the reducer
+  - [x] 8.3 On confirmed, start the register sweep and refresh loop, apply hypotheses and feed the RegisterTable
+  - [x] 8.4 Enable the ExportPanel with the real register data
+  - [x] 8.5 Run all tests and tsc, then start the dev server
+  - _Requirements: 1.1, 2.1, 2.2, 2.3, 3.1, 4.1, 5.1_
+- [x] 9. Improve the demo
+  - [x] 9.1 Add the AC power (W) hypothesis rule and lower confidence by one level on holding registers
+  - [x] 9.2 Change the scan framing order to 8N1, 8E1, 8O1, 8N2 and update the scan tests
+  - [x] 9.3 Label the second probe of a match as Confirming and failed settings as No answer at 9600 baud 8N1 in the transcript
+  - [x] 9.4 Polish the UI: centered max-width layout, vignette and candlelight glow, parchment gradients, lining numerals, themed buttons, inputs and device picker
+  - [x] 9.5 Draw a heart-shaped planchette with a round window over the current glyph, keeping reduced motion and AA contrast
+  - [x] 9.6 Run all tests and tsc
+  - _Requirements: 2.1, 2.2, 2.3, 3.1, 4.1, 6.1, 6.2, 6.3_

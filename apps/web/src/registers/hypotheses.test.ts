@@ -109,6 +109,44 @@ describe('hypothesizeAll', () => {
   });
 });
 
+describe('AC power rule', () => {
+  it('guesses W with scale 1 for fluctuating values in range', () => {
+    expect(hypothesize([1500, 1620, 1480])).toMatchObject({
+      rule: 'ac-power',
+      unit: 'W',
+      scale: 1,
+      confidence: 'high',
+    });
+  });
+
+  it('ignores steady values, single samples and out-of-range values', () => {
+    expect(hypothesize([1500, 1501, 1502])).toBeUndefined();
+    expect(hypothesize([1500])).toBeUndefined();
+    expect(hypothesize([20, 50, 99])).toBeUndefined();
+    expect(hypothesize([10001, 20000])).toBeUndefined();
+  });
+
+  it('loses to narrower rules on equal confidence', () => {
+    expect(hypothesize([1, 2, 4, 1])?.rule).toBe('status-flags');
+    expect(hypothesize([128, 256, 512])?.rule).toBe('status-flags');
+  });
+});
+
+describe('holding registers', () => {
+  it('lowers rule confidence one level for function 03 only', () => {
+    const samples = [1500, 1620, 1480];
+    const input = hypothesizeAll([{ fn: 4, register: 0, samples }]);
+    const holding = hypothesizeAll([{ fn: 3, register: 0, samples }]);
+    expect(input[0]?.hypothesis.confidence).toBe('high');
+    expect(holding[0]?.hypothesis.confidence).toBe('medium');
+  });
+
+  it('keeps low at low', () => {
+    const holding = hypothesizeAll([{ fn: 3, register: 0, samples: [2300, 5, 7, 9] }]);
+    expect(holding[0]?.hypothesis.confidence).toBe('low');
+  });
+});
+
 describe('user override', () => {
   const override: HypothesisOverride = { label: 'Battery voltage', unit: 'V', scale: 0.01 };
 

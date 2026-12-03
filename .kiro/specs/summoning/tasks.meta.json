@@ -1,0 +1,91 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up `apps/web`": [
+      {
+        "executionId": "ab285b3a-9ec6-4bb6-b884-aa2068846984",
+        "chatSessionId": "sess_fce5d0e5-ac62-4008-bf25-5f0970de8373",
+        "timestamp": 1796313017118
+      },
+      {
+        "executionId": "ab285b3a-9ec6-4bb6-b884-aa2068846984",
+        "chatSessionId": "sess_fce5d0e5-ac62-4008-bf25-5f0970de8373",
+        "timestamp": 1796313190865
+      }
+    ],
+    "2. Transport layer": [
+      {
+        "executionId": "75afeaf5-94f5-425c-8ed5-1bc372ea53b1",
+        "chatSessionId": "sess_7b2f356d-7435-4f1f-a1e9-c7c06600d2d3",
+        "timestamp": 1796313225996
+      },
+      {
+        "executionId": "75afeaf5-94f5-425c-8ed5-1bc372ea53b1",
+        "chatSessionId": "sess_7b2f356d-7435-4f1f-a1e9-c7c06600d2d3",
+        "timestamp": 1796313350445
+      }
+    ],
+    "3. The Crypt": [
+      {
+        "executionId": "704118cb-cb20-41fa-8338-728d7fe0878b",
+        "chatSessionId": "sess_918eed3e-c163-44ae-90ab-92613838fa6a",
+        "timestamp": 1796313380610
+      },
+      {
+        "executionId": "704118cb-cb20-41fa-8338-728d7fe0878b",
+        "chatSessionId": "sess_918eed3e-c163-44ae-90ab-92613838fa6a",
+        "timestamp": 1796313564191
+      }
+    ],
+    "4. Discovery scanner": [
+      {
+        "executionId": "7e245d2f-9f90-4e90-80d6-0654e254972a",
+        "chatSessionId": "sess_a92b4569-a1fb-46f9-8658-d26e8c41f17d",
+        "timestamp": 1796313598497
+      },
+      {
+        "executionId": "7e245d2f-9f90-4e90-80d6-0654e254972a",
+        "chatSessionId": "sess_a92b4569-a1fb-46f9-8658-d26e8c41f17d",
+        "timestamp": 1796313872932
+      }
+    ],
+    "5. Register sweep": [
+      {
+        "executionId": "2f03019d-1cfc-49d9-a9af-0dcf97217dc2",
+        "chatSessionId": "sess_58096c7b-6f18-43de-bf8c-2a33a18ec8ad",
+        "timestamp": 1796313915633
+      }
+    ],
+    "6. Read-only guarantee": [
+      {
+        "executionId": "dca6f7de-19f4-4cfc-9ccf-dd824690d20b",
+        "chatSessionId": "sess_4d45ea8d-1efb-4637-be3d-939f3d4983b8",
+        "timestamp": 1796314084998
+      },
+      {
+        "executionId": "dca6f7de-19f4-4cfc-9ccf-dd824690d20b",
+        "chatSessionId": "sess_4d45ea8d-1efb-4637-be3d-939f3d4983b8",
+        "timestamp": 1796314203119
+      }
+    ],
+    "6.1 Add property test: full scan and sweep through the recording transport contains no write function code": [
+      {
+        "executionId": "dca6f7de-19f4-4cfc-9ccf-dd824690d20b",
+        "chatSessionId": "sess_4d45ea8d-1efb-4637-be3d-939f3d4983b8",
+        "timestamp": 1796314202016
+      }
+    ],
+    "7. Register hypotheses": [
+      {
+        "executionId": "730509a9-a459-414a-ad91-69eea39d68b2",
+        "chatSessionId": "sess_839752a5-f83f-40ed-b13a-50081f84b127",
+        "timestamp": 1796314238901
+      },
+      {
+        "executionId": "730509a9-a459-414a-ad91-69eea39d68b2",
+        "chatSessionId": "sess_839752a5-f83f-40ed-b13a-50081f84b127",
+        "timestamp": 1796314372162
+      }
+    ]
+  }
+}

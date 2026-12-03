@@ -1,0 +1,13 @@
+{
+  "id": "silent-drive",
+  "name": "Silent drive",
+  "serial": { "baud": 9600, "dataBits": 8, "parity": "none", "stopBits": 2 },
+  "address": 3,
+  "holding": {},
+  "input": {
+    "0": { "base": 450, "drift": 6 },
+    "1": { "base": 3000, "drift": 40 },
+    "2": { "base": 16, "drift": 0 },
+    "3": { "base": 310, "drift": 5 }
+  }
+}

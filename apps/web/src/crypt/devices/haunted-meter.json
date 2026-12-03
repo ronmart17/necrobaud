@@ -1,0 +1,17 @@
+{
+  "id": "haunted-meter",
+  "name": "Haunted meter",
+  "serial": { "baud": 19200, "dataBits": 8, "parity": "none", "stopBits": 1 },
+  "address": 1,
+  "holding": {},
+  "input": {
+    "0": { "base": 2318, "drift": 12 },
+    "1": { "base": 5002, "drift": 2 },
+    "2": { "base": 1530, "drift": 80 },
+    "3": { "base": 6000, "drift": 2 }
+  },
+  "counters32": [
+    { "start": 10, "base": 1234567, "perSecond": 3 },
+    { "start": 12, "base": 98765, "perSecond": 1 }
+  ]
+}

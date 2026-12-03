@@ -1,0 +1,14 @@
+{
+  "id": "possessed-inverter",
+  "name": "Possessed inverter",
+  "serial": { "baud": 9600, "dataBits": 8, "parity": "even", "stopBits": 1 },
+  "address": 17,
+  "holding": { "0": 1, "1": 300, "2": 4 },
+  "input": {
+    "0": { "base": 2301, "drift": 15 },
+    "1": { "base": 5000, "drift": 3 },
+    "2": { "base": 1840, "drift": 120 },
+    "3": { "base": 412, "drift": 4 },
+    "4": 8
+  }
+}

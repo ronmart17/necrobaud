@@ -1,0 +1,134 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Set up `packages/codec`": [
+      {
+        "executionId": "f3371f17-a99d-4a3f-8e94-2c9e3bce0c26",
+        "chatSessionId": "sess_5e8252c5-987d-4cf5-bb9d-39a4715f67a6",
+        "timestamp": 1796258303984
+      },
+      {
+        "executionId": "f3371f17-a99d-4a3f-8e94-2c9e3bce0c26",
+        "chatSessionId": "sess_5e8252c5-987d-4cf5-bb9d-39a4715f67a6",
+        "timestamp": 1796258407670
+      }
+    ],
+    "2. Implement CRC-16/MODBUS": [
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258443214
+      },
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258658087
+      }
+    ],
+    "2.1 Write `crc16`, `appendCrc` and `checkCrc`": [
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258445933
+      },
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258513931
+      }
+    ],
+    "2.2 Add example tests with known frames": [
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258516226
+      },
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258560097
+      }
+    ],
+    "2.3 Add property test: a single bit flip always fails the check": [
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258560829
+      },
+      {
+        "executionId": "d2718997-0dcf-42b2-893b-aabf4ff71004",
+        "chatSessionId": "sess_5919bfd0-b839-4b36-afd0-6ed2c63b61c0",
+        "timestamp": 1796258657599
+      }
+    ],
+    "3. Implement read request builder": [
+      {
+        "executionId": "afa99ed7-fc7c-4103-b3e7-354c8d31f613",
+        "chatSessionId": "sess_69f36912-e834-4597-9fb7-6fe38b7e40f0",
+        "timestamp": 1796312060549
+      },
+      {
+        "executionId": "afa99ed7-fc7c-4103-b3e7-354c8d31f613",
+        "chatSessionId": "sess_69f36912-e834-4597-9fb7-6fe38b7e40f0",
+        "timestamp": 1796312159403
+      }
+    ],
+    "3.1 Write `buildReadRequest` with range validation": [
+      {
+        "executionId": "afa99ed7-fc7c-4103-b3e7-354c8d31f613",
+        "chatSessionId": "sess_69f36912-e834-4597-9fb7-6fe38b7e40f0",
+        "timestamp": 1796312063145
+      },
+      {
+        "executionId": "afa99ed7-fc7c-4103-b3e7-354c8d31f613",
+        "chatSessionId": "sess_69f36912-e834-4597-9fb7-6fe38b7e40f0",
+        "timestamp": 1796312157616
+      }
+    ],
+    "3.2 Reject any function code outside 01 to 04": [
+      {
+        "executionId": "afa99ed7-fc7c-4103-b3e7-354c8d31f613",
+        "chatSessionId": "sess_69f36912-e834-4597-9fb7-6fe38b7e40f0",
+        "timestamp": 1796312158144
+      }
+    ],
+    "3.3 Add property test: no output ever contains a write function code": [
+      {
+        "executionId": "afa99ed7-fc7c-4103-b3e7-354c8d31f613",
+        "chatSessionId": "sess_69f36912-e834-4597-9fb7-6fe38b7e40f0",
+        "timestamp": 1796312158839
+      }
+    ],
+    "4. Implement response parser": [
+      {
+        "executionId": "156c9c12-57cb-4c05-8cd5-f88ba43dc903",
+        "chatSessionId": "sess_5dba968c-9c64-4a4a-be99-11fbc76845a2",
+        "timestamp": 1796312531210
+      }
+    ],
+    "5. Implement framing": [
+      {
+        "executionId": "a3349601-62ca-4ae5-8eca-bbaaa7abc60e",
+        "chatSessionId": "sess_3d340859-eb0f-4801-8793-0e30b8f1c346",
+        "timestamp": 1796312710399
+      },
+      {
+        "executionId": "a3349601-62ca-4ae5-8eca-bbaaa7abc60e",
+        "chatSessionId": "sess_3d340859-eb0f-4801-8793-0e30b8f1c346",
+        "timestamp": 1796312795341
+      }
+    ],
+    "6. Implement value decoding": [
+      {
+        "executionId": "0cf682e7-a38b-4079-a8ea-2147e607abf1",
+        "chatSessionId": "sess_88b164a4-1b95-4ef4-94a5-56fd6cd0c0d5",
+        "timestamp": 1796312822710
+      },
+      {
+        "executionId": "0cf682e7-a38b-4079-a8ea-2147e607abf1",
+        "chatSessionId": "sess_88b164a4-1b95-4ef4-94a5-56fd6cd0c0d5",
+        "timestamp": 1796312908005
+      }
+    ]
+  }
+}

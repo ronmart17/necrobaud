@@ -424,7 +424,7 @@ void test_frame_boundary_at_9600_baud() {
 
 void test_frame_boundary_above_19200_baud_is_1750_us() {
   const uint32_t bauds[] = {38400, 115200};
-  for (size_t i = 0; i < sizeof(bauds); ++i) {
+  for (size_t i = 0; i < sizeof(bauds) / sizeof(bauds[0]); ++i) {
     Slave fast(kAddress, bauds[i], kHolding, kHoldingCount, kInput, kInputCount, kCounters,
                kCounterCount);
     fast.feed(kAddress, 5000);

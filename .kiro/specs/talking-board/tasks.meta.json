@@ -1,0 +1,158 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. State and reducer": [
+      {
+        "executionId": "b0c777ca-8a6f-4482-9cfa-5c9479e6e289",
+        "chatSessionId": "sess_83555fe2-ce58-468b-8fce-5215073eeccb",
+        "timestamp": 1796314472738
+      },
+      {
+        "executionId": "b0c777ca-8a6f-4482-9cfa-5c9479e6e289",
+        "chatSessionId": "sess_83555fe2-ce58-468b-8fce-5215073eeccb",
+        "timestamp": 1796314707588
+      }
+    ],
+    "1.1 Define `State` and the reducer for scan events and register updates": [
+      {
+        "executionId": "b0c777ca-8a6f-4482-9cfa-5c9479e6e289",
+        "chatSessionId": "sess_83555fe2-ce58-468b-8fce-5215073eeccb",
+        "timestamp": 1796314475825
+      },
+      {
+        "executionId": "b0c777ca-8a6f-4482-9cfa-5c9479e6e289",
+        "chatSessionId": "sess_83555fe2-ce58-468b-8fce-5215073eeccb",
+        "timestamp": 1796314591056
+      }
+    ],
+    "1.2 Add reducer tests": [
+      {
+        "executionId": "b0c777ca-8a6f-4482-9cfa-5c9479e6e289",
+        "chatSessionId": "sess_83555fe2-ce58-468b-8fce-5215073eeccb",
+        "timestamp": 1796314592065
+      },
+      {
+        "executionId": "b0c777ca-8a6f-4482-9cfa-5c9479e6e289",
+        "chatSessionId": "sess_83555fe2-ce58-468b-8fce-5215073eeccb",
+        "timestamp": 1796314706560
+      }
+    ],
+    "2. Board and planchette": [
+      {
+        "executionId": "788f27d0-aabe-4096-8161-08c84d433565",
+        "chatSessionId": "sess_7889feb5-afa3-4eae-bbaa-4e42ecae602f",
+        "timestamp": 1796314740310
+      }
+    ],
+    "3. Controls": [
+      {
+        "executionId": "c44ff43c-8c9d-4705-a65f-dd1ca06f041d",
+        "chatSessionId": "sess_433d9f29-b888-405b-929e-37bc26d27568",
+        "timestamp": 1796315003177
+      },
+      {
+        "executionId": "c44ff43c-8c9d-4705-a65f-dd1ca06f041d",
+        "chatSessionId": "sess_433d9f29-b888-405b-929e-37bc26d27568",
+        "timestamp": 1796315219676
+      }
+    ],
+    "4.1 Transcript list, newest first, with hex toggle": [
+      {
+        "executionId": "51270d2f-0339-4c0e-8bbb-7792e5d8c454",
+        "chatSessionId": "sess_64b49dfe-8377-4b9a-a21e-a143c8501851",
+        "timestamp": 1796315274540
+      },
+      {
+        "executionId": "51270d2f-0339-4c0e-8bbb-7792e5d8c454",
+        "chatSessionId": "sess_64b49dfe-8377-4b9a-a21e-a143c8501851",
+        "timestamp": 1796315435592
+      }
+    ],
+    "4. Séance transcript": [
+      {
+        "executionId": "51270d2f-0339-4c0e-8bbb-7792e5d8c454",
+        "chatSessionId": "sess_64b49dfe-8377-4b9a-a21e-a143c8501851",
+        "timestamp": 1796315436657
+      }
+    ],
+    "5. Register table": [
+      {
+        "executionId": "35d2d596-b92c-4488-ae9c-c1dab68a8105",
+        "chatSessionId": "sess_c9598ec8-b761-4265-bae5-91121fc53cdb",
+        "timestamp": 1796315469872
+      },
+      {
+        "executionId": "35d2d596-b92c-4488-ae9c-c1dab68a8105",
+        "chatSessionId": "sess_c9598ec8-b761-4265-bae5-91121fc53cdb",
+        "timestamp": 1796315728785
+      }
+    ],
+    "5.1 Live table with change highlight": [
+      {
+        "executionId": "35d2d596-b92c-4488-ae9c-c1dab68a8105",
+        "chatSessionId": "sess_c9598ec8-b761-4265-bae5-91121fc53cdb",
+        "timestamp": 1796315472786
+      },
+      {
+        "executionId": "35d2d596-b92c-4488-ae9c-c1dab68a8105",
+        "chatSessionId": "sess_c9598ec8-b761-4265-bae5-91121fc53cdb",
+        "timestamp": 1796315597315
+      }
+    ],
+    "5.2 Inline edit of name, scale and unit": [
+      {
+        "executionId": "35d2d596-b92c-4488-ae9c-c1dab68a8105",
+        "chatSessionId": "sess_c9598ec8-b761-4265-bae5-91121fc53cdb",
+        "timestamp": 1796315598583
+      },
+      {
+        "executionId": "35d2d596-b92c-4488-ae9c-c1dab68a8105",
+        "chatSessionId": "sess_c9598ec8-b761-4265-bae5-91121fc53cdb",
+        "timestamp": 1796315727507
+      }
+    ],
+    "6. Export": [
+      {
+        "executionId": "c712975c-2741-4742-84fa-b3baf489c321",
+        "chatSessionId": "sess_9c307111-b2ef-496d-a0fb-c294958f25e1",
+        "timestamp": 1796315750881
+      }
+    ],
+    "7. Polish and accessibility": [
+      {
+        "executionId": "5380258e-7d9f-4e63-b17b-9703b298faca",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316073478
+      },
+      {
+        "executionId": "5380258e-7d9f-4e63-b17b-9703b298faca",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316536757
+      }
+    ],
+    "7.1 Keyboard navigation and focus styles": [
+      {
+        "executionId": "5380258e-7d9f-4e63-b17b-9703b298faca",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316078258
+      },
+      {
+        "executionId": "5380258e-7d9f-4e63-b17b-9703b298faca",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316411841
+      }
+    ],
+    "7.2 Check contrast on the dark theme": [
+      {
+        "executionId": "5380258e-7d9f-4e63-b17b-9703b298faca",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316413517
+      },
+      {
+        "executionId": "5380258e-7d9f-4e63-b17b-9703b298faca",
+        "chatSessionId": "sess_c9d526b4-48d5-4020-9cc6-6c4f13cb0218",
+        "timestamp": 1796316535893
+      }
+    ]
+  }
+}
